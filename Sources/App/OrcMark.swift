@@ -72,6 +72,19 @@ enum OrcEmblem {
             .translatedBy(x: -box.midX, y: -box.midY)
     }
 
+    // MARK: App icon mark
+
+    /// Override for harnesses such as `bin/capture` that run outside an `.app` bundle.
+    static var appIconOverride: NSImage?
+
+    /// The sculpted 3D app icon bundled as `AppIcon.icns`, or `appIconOverride`.
+    static var appIcon: NSImage? { appIconOverride ?? bundledAppIcon }
+
+    private static let bundledAppIcon: NSImage? = {
+        guard let url = Bundle.main.url(forResource: "AppIcon", withExtension: "icns") else { return nil }
+        return NSImage(contentsOf: url)
+    }()
+
     // MARK: Menu bar template
 
     /// 18pt monochrome silhouette for the status item. Facial features are cut
@@ -104,8 +117,8 @@ enum OrcEmblem {
     }()
 }
 
-/// Full-colour emblem for headers. First-party brand art, so it may use palette
-/// hues outside their status meaning.
+/// Full-colour emblem for headers. Uses the sculpted 3D app icon so headers
+/// match the Dock icon, falling back to the vector drawing when unbundled.
 struct OrcMark: View {
     var showsCable = true
 
@@ -119,6 +132,18 @@ struct OrcMark: View {
     private var box: CGRect { showsCable ? OrcEmblem.bounds : OrcEmblem.silhouetteBounds }
 
     var body: some View {
+        if let icon = OrcEmblem.appIcon {
+            Image(nsImage: icon)
+                .resizable()
+                .interpolation(.high)
+                .aspectRatio(1, contentMode: .fit)
+                .accessibilityHidden(true)
+        } else {
+            vectorBody
+        }
+    }
+
+    private var vectorBody: some View {
         Canvas { ctx, size in
             let box = self.box
             ctx.concatenate(OrcEmblem.transform(fitting: box, into: CGRect(origin: .zero, size: size)))
