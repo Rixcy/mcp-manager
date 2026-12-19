@@ -42,4 +42,5 @@ fi
 
 # The views abbreviate paths against the user's home, so make that the fixture home:
 # screenshots then show ~/.claude.json instead of a temp folder.
-CFFIXED_USER_HOME="$HOME_DIR" "$BUILD/capture" "$HOME_DIR" "$OUT" "${CAPTURE_APPEARANCE:-light,dark}" "${SCENES[@]}"
+CFFIXED_USER_HOME="$HOME_DIR" MCP_MANAGER_ICON="$REPO/assets/mcp-manager-icon-1024.png" \
+    "$BUILD/capture" "$HOME_DIR" "$OUT" "${CAPTURE_APPEARANCE:-light,dark}" "${SCENES[@]}"

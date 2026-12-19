@@ -62,6 +62,10 @@ final class Capture {
     private let wallpaperLayer = lowestVisibleLayer()
 
     init() {
+        if let iconPath = ProcessInfo.processInfo.environment["MCP_MANAGER_ICON"],
+           let icon = NSImage(contentsOfFile: iconPath) {
+            OrcEmblem.appIconOverride = icon
+        }
         // The window server still composites the window, which Liquid Glass and
         // vibrancy need (cacheDisplay draws the sidebar blank), but one layer
         // below the wallpaper nothing of it shows on any display.

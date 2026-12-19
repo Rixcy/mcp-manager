@@ -88,7 +88,7 @@ struct MainWindow: View {
         .background(Theme.panel)
         .safeAreaInset(edge: .top, spacing: 0) {
             HStack(spacing: 8) {
-                OrcMark().frame(width: 22, height: 24)
+                OrcMark().frame(width: 24, height: 24)
                 Text("MCP Manager")
                     .font(Theme.title)
                     .foregroundStyle(Theme.heading)
